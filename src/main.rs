@@ -37,6 +37,7 @@ async fn main() -> Result<()> {
     Ok(())
 }
 
+// Função para escolher a qualidade de download
 fn choose_quality() -> Result<String> {
     let qualities = vec!["bestvideo+bestaudio/best", "1080p", "720p", "480p", "360p"];
 
@@ -57,6 +58,7 @@ fn choose_quality() -> Result<String> {
     Ok(format.to_string())
 }
 
+// Função para baixar a playlist usando yt-dlp
 fn download_playlist(url: &str, output: &str, quality: &str) -> Result<()> {
     let pb = ProgressBar::new_spinner();
     pb.set_style(ProgressStyle::default_spinner().template("{spinner:.green} {msg}")?);
@@ -65,6 +67,7 @@ fn download_playlist(url: &str, output: &str, quality: &str) -> Result<()> {
 
     ensure_yt_dlp_available()?;
 
+    // Executa o comando yt-dlp para baixar a playlist com a qualidade selecionada
     let status = Command::new("yt-dlp")
         .arg("-f")
         .arg(quality)
@@ -87,6 +90,7 @@ fn download_playlist(url: &str, output: &str, quality: &str) -> Result<()> {
     Ok(())
 }
 
+// Verifica se o yt-dlp está disponível no PATH
 fn ensure_yt_dlp_available() -> Result<()> {
     let status = Command::new("yt-dlp").arg("--version").status();
 
@@ -98,13 +102,13 @@ fn ensure_yt_dlp_available() -> Result<()> {
     }
 }
 
+// Normaliza a URL, removendo caracteres de escape
+// Isso é útil para evitar problemas com URLs que contêm caracteres de escape, como \? ou \&, que podem ser inseridos acidentalmente ao copiar e colar a URL.
+// Escape significa que o caractere seguinte deve ser tratado literalmente, e não como um caractere especial. Por exemplo, \? seria interpretado como um ponto de interrogação literal, em vez de iniciar uma query string. Ao remover esses caracteres de escape, garantimos que a URL seja processada corretamente pelo yt-dlp.
 fn normalize_url(input: &str) -> String {
+    // Remove caracteres de escape comuns usados em URLs, como \?, \&, \=
     input
         .replace(r#"\?"#, "?")
         .replace(r#"\&"#, "&")
         .replace(r#"\="#, "=")
 }
-
-// cargo run -- \
-// "https://youtube.com/playlist?list=PLoy7eEF70OKCqEg5KdvuaeAFpKLP2KQRL&si=lFmDs5HwovdTqfao" \
-// --best
