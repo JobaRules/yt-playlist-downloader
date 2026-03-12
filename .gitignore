@@ -1,0 +1,55 @@
+# Rust build directory
+/target
+
+# Cargo lock (opcional para libraries)
+# Para aplicativos CLI geralmente mantemos
+# Comente se quiser versionar
+# Cargo.lock
+
+# macOS
+.DS_Store
+
+# Linux
+*~
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# Environment variables
+.env
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# JetBrains
+*.iml
+
+# Rust analyzer
+.rust-analyzer/
+
+# Backup files
+*.bak
+*.swp
+*.swo
+
+# Coverage
+coverage/
+
+# Node (caso use ferramentas frontend)
+node_modules/
+
+# yt-dlp cache
+.cache/
+
+# Download folder (gerada pelo programa)
+downloads/
